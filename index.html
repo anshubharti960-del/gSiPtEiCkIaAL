@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will you be my Valentine? 🌼</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;background:#0a0a1a;font-family:Arial,sans-serif}
+
+/* --- FLOWER BACKGROUND --- */
+.garden{position:fixed;inset:0;background:radial-gradient(ellipse at bottom,#1a1a3a 0%,#0a0a1a 70%);z-index:1}
+.flower{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;animation:sway 3s ease-in-out infinite alternate}
+.flower-petals{width:40px;height:40px;position:relative;z-index:2;animation:bloom 2s ease-out forwards;transform:scale(0)}
+.petal{position:absolute;width:20px;height:28px;background:#ff9a00;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;top:5px;left:10px;transform-origin:bottom center;box-shadow:0 0 10px #ff9a00,0 0 20px #ff6a00}
+.petal:nth-child(1){transform:rotate(0deg)} .petal:nth-child(2){transform:rotate(72deg)} .petal:nth-child(3){transform:rotate(144deg)} .petal:nth-child(4){transform:rotate(216deg)} .petal:nth-child(5){transform:rotate(288deg)}
+.flower-center{position:absolute;top:10px;left:10px;width:18px;height:18px;background:#fff8a0;border-radius:50%;box-shadow:0 0 15px #fff,0 0 30px #ffcc00;animation:glow 1.5s ease-in-out infinite alternate}
+.stem{width:4px;background:linear-gradient(to top,#0f5d2f,#2f8a4f);border-radius:2px;animation:grow 1.5s ease-out forwards;position:relative}
+.leaf{position:absolute;width:18px;height:10px;background:#2f8a4f;border-radius:100% 0;left:4px}
+@keyframes grow{from{height:0}to{height:var(--h)}}
+@keyframes bloom{0%{transform:scale(0)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes glow{from{box-shadow:0 0 15px #fff,0 0 30px #ffcc00}to{box-shadow:0 0 25px #fff,0 0 50px #ffcc00,0 0 70px #ff9900}}
+@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}
+
+/* --- PROPOSAL CARD --- */
+.container{position:relative;z-index:10;background:rgba(255,239,242,0.93);backdrop-filter:blur(12px);padding:30px 25px;border-radius:22px;display:flex;flex-direction:column;align-items:center;gap:18px;box-shadow:0 0 35px rgba(255,154,0,0.4);max-width:400px;width:90%}
+.gif-container img{width:190px;height:190px;object-fit:contain}
+h1{color:#333;font-size:2.3rem;text-align:center;line-height:1.2}
+.buttons{display:flex;gap:20px;justify-content:center;align-items:center;min-height:110px;width:100%;position:relative}
+.btn{padding:12px 26px;font-size:1.25rem;font-weight:bold;border:none;border-radius:10px;cursor:pointer;transition:all 0.3s ease}
+#yes-btn{background:#4CAF50;color:white;box-shadow:0 0 18px #4CAF50}
+#no-btn{background:#f44336;color:white}
+.confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:20}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<div class="garden" id="garden"></div>
+
+<div class="container" id="main-container">
+  <div class="gif-container">
+    <img src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExMWNpemM3c3lvcnVybW92Y2R6a3o3ZmV1OGZpMnZ2Z3BqY2l6bXBmMyZlcD12MV9pbnRlcm5uYWxfnanlfYnlfaWQmY3Q9Zw/L2j46a2aFv2yZq1N5p/giphy.gif" alt="Cute">
+  </div>
+  <h1>Will you be my Valentine?</h1>
+  <div class="buttons">
+    <button id="yes-btn" class="btn">Yes</button>
+    <button id="no-btn" class="btn">No</button>
+  </div>
+</div>
+
+<script>
+// Flowers generate
+const garden = document.getElementById('garden');
+[5,18,30,44,56,68,82,92,25,75,40,60].forEach((left,i)=>{
+  const f=document.createElement('div'); f.className='flower'; f.style.left=left+'%';
+  const h=90+Math.random()*170; const d=i*0.2;
+  f.innerHTML=`<div class="flower-petals" style="animation-delay:${d+1}s"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div><div class="stem" style="--h:${h}px;height:${h}px;animation-delay:${d}s"><div class="leaf" style="bottom:35%;transform:rotate(-40deg)"></div><div class="leaf" style="bottom:65%;transform:rotate(40deg) scaleX(-1);left:-18px"></div></div>`;
+  garden.appendChild(f);
+});
+
+// Proposal logic
+const msgs=["No","Are you sure?","Really sure??","Last chance!","Surely not?","Have a heart!","Don't be so cold!","You're breaking my heart :("];
+let c=0;
+const yes=document.getElementById('yes-btn'), no=document.getElementById('no-btn'), cont=document.getElementById('main-container');
+no.addEventListener('click',()=>{
+  c++; no.innerText=msgs[Math.min(c,msgs.length-1)];
+  const s=parseFloat(getComputedStyle(yes).fontSize)*1.25;
+  yes.style.fontSize=s+'px'; yes.style.padding=`${s*0.6}px ${s*1.1}px`;
+  no.style.transform=`translate(${Math.random()*160-80}px,${Math.random()*160-80}px)`;
+  if(c>3) no.style.position='absolute';
+});
+yes.addEventListener('click',()=>{
+  cont.innerHTML=`<div class="gif-container"><img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZydWd4bnV0ZXF6bnB6MWFmeTJ1YTFoOHFiaW4wdTF0dmR1dDFtOCZlcD12MV9pbnRlcm5uYWxfnanlfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif"></div><h1>Ok yay!!! 🥰</h1><p style="color:#555">You made my day!</p>`;
+  for(let i=0;i<120;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;d.style.animationDuration=(Math.random()*2+2)+'s';document.body.appendChild(d);}
+});
+</script>
+</body>
+</html>
