@@ -94,6 +94,13 @@ yes.addEventListener('click',()=>{
     <h1 id="main-q">Yesss! I knew you'd say Yes! 😻❤️</h1>`;
   no.style.display='none';
   for(let k=0;k<150;k++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=`hsl(${Math.random()*360},100%,50%)`;d.style.animationDuration=(Math.random()*2+2)+'s';document.body.appendChild(d);}
+  yesBtn.addEventListener('click', function() {
+            container.innerHTML = `
+                <div class="gif-container">
+                    <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExM3ZydWd4bnV0ZXF6bnB6MWFmeTJ1YTFoOHFiaW4wdTF0dmR1dDFtOCZlcD12MV9pbnRlcm5uYWxfnanlfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Cute Bears Kissing">
+                </div>
+                <h1>Ok yay!!! 🥰</h1>
+
 });
 </script>
 </body>
