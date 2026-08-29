@@ -85,6 +85,16 @@ document.addEventListener('mousemove',e=>{
   const r=no.getBoundingClientRect();
   if(Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2))<90) move();
 });
+
+yes.addEventListener('click',()=>{
+  document.getElementById('main-container').innerHTML=`
+    <div class="media-box" style="width:260px;height:260px">
+      <img src="https://media.tenor.com/b5pD-5w1bHkAAAAi/cute-cat-happy.gif">
+    </div>
+    <h1 id="main-q">Yesss! I knew you'd say Yes! 😻❤️</h1>`;
+  no.style.display='none';
+  for(let k=0;k<150;k++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=`hsl(${Math.random()*360},100%,50%)`;d.style.animationDuration=(Math.random()*2+2)+'s';document.body.appendChild(d);}
+});
 </script>
 </body>
 </html>
