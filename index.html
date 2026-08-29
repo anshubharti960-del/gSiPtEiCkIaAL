@@ -15,16 +15,15 @@ body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-item
 .flower-center{position:absolute;top:11px;left:11px;width:20px;height:20px;background:#fff8a0;border-radius:50%}
 .stem{width:4px;background:linear-gradient(to top,#0f5d2f,#2f8a4f);animation:grow 1.5s ease-out forwards}
 @keyframes grow{from{height:0}to{height:var(--h)}} @keyframes bloom{0%{transform:scale(0)}100%{transform:scale(1)}} @keyframes windSway{0%{transform:rotate(-4deg)}100%{transform:rotate(5deg)}}
-
 .container{position:relative;z-index:10;background:rgba(255,239,242,0.97);padding:28px 20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 0 40px rgba(255,154,0,0.4);max-width:430px;width:90%}
-.media-box{width:260px;height:300px;background:#000;border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:center}
-.media-box img,.media-box video{width:100%;height:100%;object-fit:cover;display:block}
-h1{color:#222;font-size:2rem;text-align:center;line-height:1.1}
+.media-box{width:260px;height:360px;background:#000;border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.media-box video{width:100%;height:100%;object-fit:cover;display:block}
+h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;transition:all 0.3s ease;min-height:60px}
 .buttons{width:100%;height:130px;display:flex;justify-content:center;align-items:center}
 .btn{border:none;border-radius:12px;font-weight:800;cursor:pointer}
 #yes-btn{background:#4CAF50;color:white;padding:14px 28px;font-size:1.4rem;box-shadow:0 4px 15px rgba(76,175,80,0.5);z-index:5;transition:transform 0.3s ease}
-#no-btn{background:#f44336;color:white;padding:12px 24px;font-size:1.2rem;position:fixed;z-index:100;left:60%;top:65%;box-shadow:0 4px 15px rgba(244,67,54,0.5);transition:left 0.45s cubic-bezier(.34,1.56,.64,1), top 0.45s cubic-bezier(.34,1.56,.64,1);animation:floatNo 2.5s ease-in-out infinite}
-@keyframes floatNo{0%,100%{transform:translateY(0px)}50%{transform:translateY(-12px)}}
+#no-btn{background:#f44336;color:white;padding:12px 24px;font-size:1.2rem;position:fixed;z-index:100;left:60%;top:65%;box-shadow:0 4px 15px rgba(244,67,54,0.5);transition:left 0.45s ease, top 0.45s ease;animation:floatNo 2.5s ease-in-out infinite}
+@keyframes floatNo{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
 .confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:200}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 </style>
@@ -33,9 +32,9 @@ h1{color:#222;font-size:2rem;text-align:center;line-height:1.1}
 <div class="garden" id="garden"></div>
 <div class="container" id="main-container">
   <div class="media-box">
-    <img src="./hamster.gif" onerror="this.src='https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif'">
+    <video src="./bully.mp4" autoplay loop muted playsinline></video>
   </div>
-  <h1 id="question">Will you be my Valentine? 🥺</h1>
+  <h1 id="question">Will you be my Valentine? 🕺</h1>
   <div class="buttons">
     <button id="yes-btn" class="btn">Yes</button>
   </div>
@@ -51,66 +50,59 @@ const garden=document.getElementById('garden');
   garden.appendChild(f);
 });
 
-const msgs=["No","Are you sure? 😏","Pakka? 🥺","Socho toh!","Hehe!","Nope! 😜"];
+const questions=[
+  "Will you be my Valentine? 🕺",
+  "Are you sure? 🥺",
+  "Really sure?? 😳",
+  "Think again! 🤔",
+  "Last chance! 😢",
+  "Surely not? 💔",
+  "You might regret this! 😭",
+  "Give it another thought! 💭",
+  "Are you absolutely certain? 😟",
+  "This could be a mistake! 😖",
+  "Have a heart! ❤️",
+  "Don't be so cold! 🥶",
+  "Change of heart? 💘",
+  "Wouldn't you reconsider? 🙏",
+  "Is that your final answer? 😿",
+  "You're breaking my heart ;( 💔",
+  "Itna bhav? 😏",
+  "Ek baar aur soch lo yaar! 🥺",
+  "Dil tod dogi kya? 💔",
+  "Itna cute dance dekh ke bhi No? 🕺",
+  "Please maan jao na! 🙏❤️",
+  "Tumhare bina kya karunga mai? 😭",
+  "Sachi me No? Pakka? 🤨",
+  "Chalo thoda pighal jao! 🥰",
+  "Last last chance, final wala! 😤",
+  "Ab toh Yes bol do! 😫",
+  "Rulaoge kya ab mujhe? 🥺",
+  "Batao kya chahiye Yes ke liye? 😇",
+  "Okay okay, ab last, Yes bol do na! ❤️",
+  "Bas ab toh Yes hi dikh raha hai mujhe! 😍"
+];
+
 let c=0;
 const yes=document.getElementById('yes-btn'), no=document.getElementById('no-btn'), ques=document.getElementById('question');
-
-function getSafePosition(){
-  const btnW = no.offsetWidth;
-  const btnH = no.offsetHeight;
-  // safe area - center ke aas paas hi rahega, screen se bahar nahi jayega
-  const padding = 20;
-  const maxX = window.innerWidth - btnW - padding;
-  const maxY = window.innerHeight - btnH - padding;
-  const minX = padding;
-  const minY = window.innerHeight * 0.45; // neeche wale half me hi float karega
-  return {
-    x: Math.random() * (maxX - minX) + minX,
-    y: Math.random() * (maxY - minY) + minY
-  };
-}
-
+function getSafePos(){return {x:Math.random()*(window.innerWidth-130)+15, y:Math.random()*(window.innerHeight*0.5)+window.innerHeight*0.4};}
 function moveNo(){
-  const text = msgs[Math.min(c, msgs.length-1)];
-  ques.innerText=text;
-  no.innerText=text;
-  c++;
-  yes.style.transform=`scale(${Math.min(1+c*0.22, 2.1)})`;
-  const pos = getSafePosition();
-  no.style.left=pos.x+'px';
-  no.style.top=pos.y+'px';
+  if(c < questions.length - 1){c++; ques.innerText=questions[c]; yes.style.transform=`scale(${Math.min(1+c*0.12, 3.0)})`;}
+  const p=getSafePos(); no.style.left=p.x+'px'; no.style.top=p.y+'px';
 }
-
-// cursor paas aate hi bhaag jayega, par gayab nahi hoga
 document.addEventListener('mousemove',(e)=>{
   const r=no.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-  if(Math.hypot(e.clientX-cx, e.clientY-cy)<130) moveNo();
+  if(Math.hypot(e.clientX-cx, e.clientY-cy)<140) moveNo();
 });
-
-no.addEventListener('mouseenter', moveNo);
-no.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
-no.addEventListener('click', (e)=>{ e.preventDefault(); moveNo(); });
-
-// khud se bhi har 2.5 sec me halka float karega
-setInterval(()=>{
-  if(document.hasFocus()){
-    const pos = getSafePosition();
-    // sirf thoda sa idhar udhar - zyada door nahi
-    const currentX = parseFloat(no.style.left) || window.innerWidth*0.6;
-    const currentY = parseFloat(no.style.top) || window.innerHeight*0.65;
-    const newX = currentX + (Math.random()*100 - 50);
-    const newY = currentY + (Math.random()*60 - 30);
-    no.style.left = Math.max(20, Math.min(window.innerWidth-120, newX))+'px';
-    no.style.top = Math.max(window.innerHeight*0.45, Math.min(window.innerHeight-80, newY))+'px';
-  }
-}, 2500);
-
+no.addEventListener('mouseenter',moveNo);
+no.addEventListener('touchstart',(e)=>{e.preventDefault();moveNo();},{passive:false});
+no.addEventListener('click',(e)=>{e.preventDefault();moveNo();});
 yes.addEventListener('click',()=>{
   document.getElementById('main-container').innerHTML=`
-    <div class="media-box" style="width:280px;height:420px">
+    <div class="media-box" style="width:290px;height:430px">
       <video src="./bully.mp4" autoplay loop muted playsinline></video>
     </div>
-    <h1>Yesss! Now we dance 🕺❤️</h1>
+    <h1>Yesss! I knew you'd say Yes! 🕺❤️</h1>
   `;
   no.style.display='none';
   for(let i=0;i<150;i++){
