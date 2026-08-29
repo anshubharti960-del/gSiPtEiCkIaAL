@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Will you be my Valentine? 🕺</title>
+<title>Will you be my Valentine? ❤️</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;background:#0a0a1a;font-family:Arial,sans-serif}
@@ -16,9 +16,9 @@ body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-item
 .stem{width:4px;background:linear-gradient(to top,#0f5d2f,#2f8a4f);animation:grow 1.5s ease-out forwards}
 @keyframes grow{from{height:0}to{height:var(--h)}} @keyframes bloom{0%{transform:scale(0)}100%{transform:scale(1)}} @keyframes windSway{0%{transform:rotate(-4deg)}100%{transform:rotate(5deg)}}
 .container{position:relative;z-index:10;background:rgba(255,239,242,0.97);padding:28px 20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 0 40px rgba(255,154,0,0.4);max-width:430px;width:90%}
-.media-box{width:260px;height:360px;background:#000;border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:center}
-.media-box video{width:100%;height:100%;object-fit:cover;display:block}
-h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;transition:all 0.3s ease;min-height:60px}
+.media-box{width:260px;height:320px;background:#fff0f2;border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.media-box img,.media-box video{width:100%;height:100%;object-fit:contain;display:block}
+h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;min-height:60px}
 .buttons{width:100%;height:130px;display:flex;justify-content:center;align-items:center}
 .btn{border:none;border-radius:12px;font-weight:800;cursor:pointer}
 #yes-btn{background:#4CAF50;color:white;padding:14px 28px;font-size:1.4rem;box-shadow:0 4px 15px rgba(76,175,80,0.5);z-index:5;transition:transform 0.3s ease}
@@ -32,9 +32,9 @@ h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;transition:all 
 <div class="garden" id="garden"></div>
 <div class="container" id="main-container">
   <div class="media-box">
-    <video src="./bully.mp4" autoplay loop muted playsinline></video>
+    <img src="./cat.gif" alt="cat kiss">
   </div>
-  <h1 id="question">Will you be my Valentine? 🕺</h1>
+  <h1 id="question">Will you be my Valentine? 🥺</h1>
   <div class="buttons">
     <button id="yes-btn" class="btn">Yes</button>
   </div>
@@ -51,7 +51,7 @@ const garden=document.getElementById('garden');
 });
 
 const questions=[
-  "Will you be my Valentine? 🕺",
+  "Will you be my Valentine? 🥺",
   "Are you sure? 🥺",
   "Really sure?? 😳",
   "Think again! 🤔",
@@ -70,7 +70,7 @@ const questions=[
   "Itna bhav? 😏",
   "Ek baar aur soch lo yaar! 🥺",
   "Dil tod dogi kya? 💔",
-  "Itna cute dance dekh ke bhi No? 🕺",
+  "Itna cute cat dekh ke bhi No? 😿",
   "Please maan jao na! 🙏❤️",
   "Tumhare bina kya karunga mai? 😭",
   "Sachi me No? Pakka? 🤨",
@@ -99,7 +99,7 @@ no.addEventListener('touchstart',(e)=>{e.preventDefault();moveNo();},{passive:fa
 no.addEventListener('click',(e)=>{e.preventDefault();moveNo();});
 yes.addEventListener('click',()=>{
   document.getElementById('main-container').innerHTML=`
-    <div class="media-box" style="width:290px;height:430px">
+    <div class="media-box" style="width:290px;height:430px;background:#000">
       <video src="./bully.mp4" autoplay loop muted playsinline></video>
     </div>
     <h1>Yesss! I knew you'd say Yes! 🕺❤️</h1>
