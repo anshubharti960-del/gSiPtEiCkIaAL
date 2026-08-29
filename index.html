@@ -18,12 +18,11 @@ body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-item
 .container{position:relative;z-index:10;background:rgba(255,239,242,0.97);padding:28px 20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:16px;box-shadow:0 0 40px rgba(255,154,0,0.4);max-width:430px;width:90%}
 .media-box{width:260px;height:320px;background:#fff0f2;border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:center}
 .media-box img,.media-box video{width:100%;height:100%;object-fit:contain;display:block}
-h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;min-height:60px}
-.buttons{width:100%;height:130px;display:flex;justify-content:center;align-items:center}
+h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.2;min-height:70px;transition:0.3s}
+.buttons{width:100%;height:140px;display:flex;justify-content:center;align-items:center}
 .btn{border:none;border-radius:12px;font-weight:800;cursor:pointer}
-#yes-btn{background:#4CAF50;color:white;padding:14px 28px;font-size:1.4rem;box-shadow:0 4px 15px rgba(76,175,80,0.5);z-index:5;transition:transform 0.3s ease}
-#no-btn{background:#f44336;color:white;padding:12px 24px;font-size:1.2rem;position:fixed;z-index:100;left:60%;top:65%;box-shadow:0 4px 15px rgba(244,67,54,0.5);transition:left 0.45s ease, top 0.45s ease;animation:floatNo 2.5s ease-in-out infinite}
-@keyframes floatNo{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+#yes-btn{background:#4CAF50;color:white;padding:14px 28px;font-size:1.5rem;box-shadow:0 4px 15px rgba(76,175,80,0.5);z-index:5;transition:transform 0.3s ease}
+#no-btn{background:#f44336;color:white;padding:12px 24px;font-size:1.2rem;position:fixed;z-index:100;left:60%;top:65%;box-shadow:0 4px 15px rgba(244,67,54,0.5)}
 .confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:200}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 </style>
@@ -32,7 +31,7 @@ h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;min-height:60px
 <div class="garden" id="garden"></div>
 <div class="container" id="main-container">
   <div class="media-box">
-    <img src="./cat.gif" alt="cat kiss">
+    <img src="./cat.gif" alt="cat">
   </div>
   <h1 id="question">Will you be my Valentine? 🥺</h1>
   <div class="buttons">
@@ -44,7 +43,7 @@ h1{color:#222;font-size:1.8rem;text-align:center;line-height:1.1;min-height:60px
 <script>
 const garden=document.getElementById('garden');
 [8,22,35,48,62,76,88].forEach((left,i)=>{
-  const f=document.createElement('div');f.className='flower';f.style.left=left+'%';f.style.animationDuration=(3+Math.random())+'s';
+  const f=document.createElement('div');f.className='flower';f.style.left=left+'%';
   const h=80+Math.random()*130;
   f.innerHTML=`<div class="flower-petals" style="animation-delay:${i*0.3}s"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div><div class="stem" style="--h:${h}px;height:${h}px"></div>`;
   garden.appendChild(f);
@@ -84,27 +83,42 @@ const questions=[
 ];
 
 let c=0;
-const yes=document.getElementById('yes-btn'), no=document.getElementById('no-btn'), ques=document.getElementById('question');
-function getSafePos(){return {x:Math.random()*(window.innerWidth-130)+15, y:Math.random()*(window.innerHeight*0.5)+window.innerHeight*0.4};}
+const yesBtn=document.getElementById('yes-btn');
+const noBtn=document.getElementById('no-btn');
+const questionEl=document.getElementById('question');
+
 function moveNo(){
-  if(c < questions.length - 1){c++; ques.innerText=questions[c]; yes.style.transform=`scale(${Math.min(1+c*0.12, 3.0)})`;}
-  const p=getSafePos(); no.style.left=p.x+'px'; no.style.top=p.y+'px';
+  c++;
+  if(c < questions.length){
+    questionEl.innerText = questions[c];
+  }
+  yesBtn.style.transform = `scale(${1 + c*0.18})`;
+  if(1 + c*0.18 > 2.5) yesBtn.style.fontSize = "2.2rem";
+  
+  const x = Math.random() * (window.innerWidth - 120);
+  const y = Math.random() * (window.innerHeight - 200) + 80;
+  noBtn.style.left = x + 'px';
+  noBtn.style.top = y + 'px';
 }
-document.addEventListener('mousemove',(e)=>{
-  const r=no.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-  if(Math.hypot(e.clientX-cx, e.clientY-cy)<140) moveNo();
+
+noBtn.addEventListener('mouseenter', moveNo);
+noBtn.addEventListener('click', (e)=>{ e.preventDefault(); moveNo(); });
+noBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+document.addEventListener('mousemove', (e)=>{
+  const r = noBtn.getBoundingClientRect();
+  const dist = Math.hypot(e.clientX - (r.left+r.width/2), e.clientY - (r.top+r.height/2));
+  if(dist < 100) moveNo();
 });
-no.addEventListener('mouseenter',moveNo);
-no.addEventListener('touchstart',(e)=>{e.preventDefault();moveNo();},{passive:false});
-no.addEventListener('click',(e)=>{e.preventDefault();moveNo();});
-yes.addEventListener('click',()=>{
+
+yesBtn.addEventListener('click', ()=>{
   document.getElementById('main-container').innerHTML=`
     <div class="media-box" style="width:290px;height:430px;background:#000">
       <video src="./bully.mp4" autoplay loop muted playsinline></video>
     </div>
     <h1>Yesss! I knew you'd say Yes! 🕺❤️</h1>
   `;
-  no.style.display='none';
+  noBtn.style.display='none';
   for(let i=0;i<150;i++){
     const d=document.createElement('div');d.className='confetti';
     d.style.left=Math.random()*100+'vw';
