@@ -8,20 +8,19 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-items:center;background:#0a0a1a;font-family:Arial,sans-serif}
 .garden{position:fixed;inset:0;background:radial-gradient(ellipse at bottom,#1a1a3a 0%,#0a0a1a 70%);z-index:1}
-.flower{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;transform-origin:bottom center;animation:windSway 3.5s ease-in-out infinite alternate}
+.flower{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:center;animation:windSway 3s ease-in-out infinite alternate}
 .flower-petals{width:44px;height:44px;position:relative;z-index:2;animation:bloom 2s ease-out forwards;transform:scale(0)}
-.petal{position:absolute;width:22px;height:30px;background:#ff9a00;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;top:5px;left:11px;transform-origin:bottom center;box-shadow:0 0 10px #ff9a00}
+.petal{position:absolute;width:22px;height:30px;background:#ff9a00;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;top:5px;left:11px;transform-origin:bottom center}
 .petal:nth-child(1){transform:rotate(0deg)}.petal:nth-child(2){transform:rotate(72deg)}.petal:nth-child(3){transform:rotate(144deg)}.petal:nth-child(4){transform:rotate(216deg)}.petal:nth-child(5){transform:rotate(288deg)}
 .flower-center{position:absolute;top:11px;left:11px;width:20px;height:20px;background:#fff8a0;border-radius:50%}
-.stem{width:4px;background:linear-gradient(to top,#0f5d2f,#2f8a4f);animation:grow 1.5s ease-out forwards}
-@keyframes grow{from{height:0}to{height:var(--h)}} @keyframes bloom{0%{transform:scale(0)}100%{transform:scale(1)}} @keyframes windSway{0%{transform:rotate(-4deg)}100%{transform:rotate(5deg)}}
-.container{position:relative;z-index:10;background:rgba(255,239,242,0.97);padding:24px 20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 0 40px rgba(255,154,0,0.4);max-width:400px;width:90%;min-height:500px;justify-content:space-between}
-.media-box{width:220px;height:220px;background:#fff0f2;border-radius:20px;overflow:hidden;display:flex;justify-content:center;align-items:center;flex-shrink:0}
-.media-box img,.media-box video{width:100%;height:100%;object-fit:contain;display:block}
-h1{color:#222;font-size:1.5rem;text-align:center;line-height:1.3;min-height:45px;display:flex;align-items:center;justify-content:center}
-.buttons{width:100%;display:flex;justify-content:center;align-items:center;flex-grow:1}
-#yes-btn{background:#4CAF50;color:white;padding:14px 32px;font-size:1.5rem;border:none;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 15px rgba(76,175,80,0.5);transition:all 0.3s ease;max-width:260px}
-#flying-question{background:#ff3b30;color:white;padding:10px 18px;font-size:0.95rem;border:none;border-radius:12px;font-weight:700;cursor:pointer;position:fixed;z-index:100;left:65%;top:65%;box-shadow:0 4px 15px rgba(255,59,48,0.5);max-width:220px;text-align:center;line-height:1.2;transition:left 0.4s ease, top 0.4s ease}
+.stem{width:4px;background:linear-gradient(to top,#0f5d2f,#2f8a4f)}
+@keyframes bloom{to{transform:scale(1)}} @keyframes windSway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
+.container{position:relative;z-index:10;background:#fff0f2;padding:20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 0 40px rgba(255,154,0,0.4);width:360px;min-height:420px}
+.media-box{width:200px;height:200px;border-radius:18px;overflow:hidden;background:white;display:flex;align-items:center;justify-content:center}
+.media-box img{width:100%;height:100%;object-fit:contain}
+#main-q{color:#222;font-size:1.25rem;text-align:center;min-height:40px;display:flex;align-items:center}
+#yes-btn{background:#4CAF50;color:white;padding:14px 30px;font-size:1.4rem;border:none;border-radius:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 15px rgba(76,175,80,0.5);transition:transform 0.3s ease;z-index:20}
+#no-btn{background:#ff3b30;color:white;padding:10px 18px;border:none;border-radius:10px;font-weight:700;cursor:pointer;position:fixed;left:75%;top:35%;z-index:100;max-width:200px;text-align:center;white-space:normal;line-height:1.2}
 .confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:200}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 </style>
@@ -30,94 +29,40 @@ h1{color:#222;font-size:1.5rem;text-align:center;line-height:1.3;min-height:45px
 <div class="garden" id="garden"></div>
 <div class="container" id="main-container">
   <div class="media-box">
-    <img src="https://media1.tenor.com/m/mA4kV9qT3bIAAAAd/cute-cat-kiss.gif" alt="cat">
+    <img src="https://media.tenor.com/2uyENRuvVrgAAAAi/cute-cat.gif" onerror="this.src='https://c.tenor.com/2uyENRuvVrgAAAAC/cute-cat.gif'">
   </div>
-  <h1 id="main-question">Will you be my Valentine? 🥺</h1>
-  <div class="buttons">
-    <button id="yes-btn">Yes</button>
-  </div>
+  <h1 id="main-q">Will you be my Valentine? 🥺</h1>
+  <button id="yes-btn">Yes</button>
 </div>
-<button id="flying-question">No</button>
+<button id="no-btn">No</button>
 
 <script>
 const garden=document.getElementById('garden');
-[8,22,35,48,62,76,88].forEach((left,i)=>{
-  const f=document.createElement('div');f.className='flower';f.style.left=left+'%';
-  const h=80+Math.random()*130;
-  f.innerHTML=`<div class="flower-petals" style="animation-delay:${i*0.3}s"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div><div class="stem" style="--h:${h}px;height:${h}px"></div>`;
+[8,22,35,48,62,76,88].forEach(l=>{
+  const f=document.createElement('div');f.className='flower';f.style.left=l+'%';
+  f.innerHTML=`<div class="flower-petals"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div><div class="stem" style="height:${80+Math.random()*100}px"></div>`;
   garden.appendChild(f);
 });
-
-const questions=[
-  "No",
-  "Are you sure? 🥺",
-  "Really sure?? 😳",
-  "Think again! 🤔",
-  "Last chance! 😢",
-  "Surely not? 💔",
-  "You might regret this! 😭",
-  "Give it another thought! 💭",
-  "Are you absolutely certain? 😟",
-  "Have a heart! ❤️",
-  "Don't be so cold! 🥶",
-  "Change of heart? 💘",
-  "Is that your final answer? 😿",
-  "You're breaking my heart ;( 💔",
-  "Itna bhav? 😏",
-  "Ek baar aur soch lo yaar! 🥺",
-  "Dil tod dogi kya? 💔",
-  "Itna cute cat dekh ke bhi No? 😿",
-  "Please maan jao na! 🙏❤️",
-  "Sachi me No? Pakka? 🤨",
-  "Chalo thoda pighal jao! 🥰",
-  "Last last chance! 😤",
-  "Ab toh Yes bol do! 😫",
-  "Rulaoge kya ab mujhe? 🥺",
-  "Bas ab toh Yes hi dikh raha hai mujhe! 😍"
-];
-
-let c=0;
-const yesBtn=document.getElementById('yes-btn');
-const flyBtn=document.getElementById('flying-question');
-
-function moveFlying(){
-  if(c < questions.length - 1){
-    c++;
-    flyBtn.innerText = questions[c];
-    let scale = 1 + c*0.08;
-    if(scale > 1.8) scale = 1.8;
-    yesBtn.style.transform = `scale(${scale})`;
-  }
-  const x = Math.random() * (window.innerWidth - 200);
-  const y = Math.random() * (window.innerHeight - 200) + 50;
-  flyBtn.style.left = x + 'px';
-  flyBtn.style.top = y + 'px';
+const qs=["No","Are you sure? 🥺","Really sure?? 😳","Think again! 🤔","Last chance! 😢","Surely not? 💔","You might regret this! 😭","Have a heart! ❤️","Don't be so cold! 🥶","Change of heart? 💘","You're breaking my heart ;( 💔","Itna bhav? 😏","Ek baar aur soch lo! 🥺","Dil tod dogi? 💔","Itna cute cat dekh ke bhi No? 😿","Please maan jao! 🙏","Sachi me No? 🤨","Chalo pighal jao! 🥰","Ab toh Yes bol do! 😫","Rulaoge kya? 🥺","Bas Yes hi dikh raha hai! 😍"];
+let i=0;
+const yes=document.getElementById('yes-btn'), no=document.getElementById('no-btn');
+function move(){
+  if(i<qs.length-1){i++; no.innerText=qs[i];}
+  let s=1+i*0.06; if(s>1.6) s=1.6; yes.style.transform=`scale(${s})`;
+  no.style.left=Math.random()*(window.innerWidth-180)+'px';
+  no.style.top=Math.random()*(window.innerHeight-150)+'px';
 }
-
-flyBtn.addEventListener('mouseenter', moveFlying);
-flyBtn.addEventListener('click', (e)=>{ e.preventDefault(); moveFlying(); });
-flyBtn.addEventListener('touchstart', (e)=>{ e.preventDefault(); moveFlying(); }, {passive:false});
-document.addEventListener('mousemove', (e)=>{
-  const r = flyBtn.getBoundingClientRect();
-  const dist = Math.hypot(e.clientX - (r.left+r.width/2), e.clientY - (r.top+r.height/2));
-  if(dist < 100) moveFlying();
+no.addEventListener('mouseenter',move);
+no.addEventListener('click',e=>{e.preventDefault();move();});
+no.addEventListener('touchstart',e=>{e.preventDefault();move();},{passive:false});
+document.addEventListener('mousemove',e=>{
+  const r=no.getBoundingClientRect();
+  if(Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2))<90) move();
 });
-
-yesBtn.addEventListener('click', ()=>{
-  document.getElementById('main-container').innerHTML=`
-    <div class="media-box" style="width:290px;height:400px;background:#000">
-      <video src="./bully.mp4" autoplay loop muted playsinline></video>
-    </div>
-    <h1>Yesss! I knew you'd say Yes! 🕺❤️</h1>
-  `;
-  flyBtn.style.display='none';
-  for(let i=0;i<150;i++){
-    const d=document.createElement('div');d.className='confetti';
-    d.style.left=Math.random()*100+'vw';
-    d.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
-    d.style.animationDuration=(Math.random()*2+2)+'s';
-    document.body.appendChild(d);
-  }
+yes.addEventListener('click',()=>{
+  document.getElementById('main-container').innerHTML=`<div class="media-box" style="width:280px;height:380px;background:#000"><video src="./bully.mp4" autoplay loop muted playsinline></video></div><h1 id="main-q">Yesss! I knew you'd say Yes! 🕺❤️</h1>`;
+  no.style.display='none';
+  for(let k=0;k<150;k++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=`hsl(${Math.random()*360},100%,50%)`;d.style.animationDuration=(Math.random()*2+2)+'s';document.body.appendChild(d);}
 });
 </script>
 </body>
