@@ -15,12 +15,12 @@ body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-item
 .flower-center{position:absolute;top:11px;left:11px;width:20px;height:20px;background:#fff8a0;border-radius:50%}
 .stem{width:4px;background:#2f8a4f}
 @keyframes windSway{0%{transform:rotate(-3deg)}100%{transform:rotate(3deg)}}
-.container{position:relative;z-index:10;background:#fff0f2;padding:20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 0 40px rgba(255,154,0,0.4);width:360px;min-height:450px}
-.media-box{width:220px;height:220px;border-radius:18px;overflow:hidden;background:white;display:flex;align-items:center;justify-content:center}
-.media-box img{width:100%;height:100%;object-fit:contain}
-#main-q{color:#222;font-size:1.3rem;text-align:center;min-height:40px}
-#yes-btn{background:#4CAF50;color:white;padding:14px 32px;font-size:1.4rem;border:none;border-radius:12px;font-weight:800;cursor:pointer;transition:transform 0.3s ease}
-#no-btn{background:#ff3b30;color:white;padding:10px 18px;border:none;border-radius:10px;font-weight:700;cursor:pointer;position:fixed;left:75%;top:35%;z-index:100;max-width:220px;text-align:center;line-height:1.2}
+.container{position:relative;z-index:50;background:#fff0f2;padding:20px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:0 0 40px rgba(255,154,0,0.4);width:360px;min-height:450px}
+.media-box{width:220px;height:220px;border-radius:18px;overflow:hidden;background:white;display:flex;align-items:center;justify-content:center;position:relative;z-index:51}
+.media-box img{width:100%;height:100%;object-fit:contain;display:block !important}
+#main-q{color:#222;font-size:1.3rem;text-align:center;min-height:40px;z-index:51}
+#yes-btn{background:#4CAF50;color:white;padding:14px 32px;font-size:1.4rem;border:none;border-radius:12px;font-weight:800;cursor:pointer;transition:transform 0.3s ease;z-index:51}
+#no-btn{background:#ff3b30;color:white;padding:12px 20px;border:none;border-radius:12px;font-weight:700;cursor:pointer;position:fixed;left:75%;top:20%;z-index:20;max-width:240px;text-align:center;line-height:1.2;white-space:normal}
 .confetti{position:fixed;width:10px;height:10px;top:-10px;animation:fall linear forwards;z-index:200}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 </style>
@@ -29,7 +29,7 @@ body{height:100vh;overflow:hidden;display:flex;justify-content:center;align-item
 <div class="garden" id="garden"></div>
 <div class="container" id="main-container">
   <div class="media-box">
-    <img src="https://media.tenor.com/2uyENRuvVrgAAAAi/cute-cat.gif" alt="cat kiss">
+    <img id="cat-img" src="https://media.tenor.com/2uyENRuvVrgAAAAi/cute-cat.gif" alt="cat">
   </div>
   <h1 id="main-q">Will you be my Valentine? 🥺</h1>
   <button id="yes-btn">Yes</button>
@@ -43,15 +43,41 @@ const garden=document.getElementById('garden');
   f.innerHTML=`<div class="flower-petals"><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="flower-center"></div></div><div class="stem" style="height:${90+Math.random()*80}px"></div>`;
   garden.appendChild(f);
 });
+
+// Cat gif backup - agar pehla fail ho to dusra load hoga
+const catImg = document.getElementById('cat-img');
+catImg.onerror = function() {
+  this.src = "https://c.tenor.com/2uyENRuvVrgAAAAC/cute-cat.gif";
+  this.onerror = function() {
+    this.src = "https://media1.tenor.com/m/mA4kV9qT3bIAAAAd/cute-cat-kiss.gif";
+  }
+};
+
 const qs=["No","Are you sure? 🥺","Really sure?? 😳","Think again! 🤔","Last chance! 😢","Surely not? 💔","You might regret this! 😭","Have a heart! ❤️","Don't be so cold! 🥶","Change of heart? 💘","Is that your final answer? 😿","You're breaking my heart ;( 💔","Itna bhav? 😏","Ek baar aur soch lo yaar! 🥺","Dil tod dogi kya? 💔","Itna cute cat dekh ke bhi No? 😿","Please maan jao na! 🙏❤️","Sachi me No? Pakka? 🤨","Chalo thoda pighal jao! 🥰","Ab toh Yes bol do! 😫","Rulaoge kya ab mujhe? 🥺","Bas ab toh Yes hi dikh raha hai mujhe! 😍"];
 let i=0;
-const yes=document.getElementById('yes-btn'), no=document.getElementById('no-btn');
+const yes=document.getElementById('yes-btn'), no=document.getElementById('no-btn'), mainContainer=document.getElementById('main-container');
+
+function getSafePosition(){
+  let x,y, tries=0;
+  do{
+    x = Math.random() * (window.innerWidth - 250);
+    y = Math.random() * (window.innerHeight - 150);
+    tries++;
+    const containerRect = mainContainer.getBoundingClientRect();
+    const isOverlapping = !(x+220 < containerRect.left || x > containerRect.right || y+60 < containerRect.top || y > containerRect.bottom);
+    if(!isOverlapping || tries>20) break;
+  } while(true);
+  return {x,y};
+}
+
 function move(){
   if(i<qs.length-1){i++; no.innerText=qs[i];}
   let s=1+i*0.06; if(s>1.6) s=1.6; yes.style.transform=`scale(${s})`;
-  no.style.left=Math.random()*(window.innerWidth-180)+'px';
-  no.style.top=Math.random()*(window.innerHeight-150)+'px';
+  const pos = getSafePosition();
+  no.style.left=pos.x+'px';
+  no.style.top=pos.y+'px';
 }
+
 no.addEventListener('mouseenter',move);
 no.addEventListener('click',e=>{e.preventDefault();move();});
 no.addEventListener('touchstart',e=>{e.preventDefault();move();},{passive:false});
@@ -59,6 +85,7 @@ document.addEventListener('mousemove',e=>{
   const r=no.getBoundingClientRect();
   if(Math.hypot(e.clientX-(r.left+r.width/2), e.clientY-(r.top+r.height/2))<90) move();
 });
+
 yes.addEventListener('click',()=>{
   document.getElementById('main-container').innerHTML=`
     <div class="media-box" style="width:260px;height:260px">
